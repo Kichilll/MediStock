@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../app/routes.dart';
 import '../../app/theme.dart';
 import '../../providers/auth_provider.dart';
+import '../../providers/theme_provider.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -117,11 +118,14 @@ class SettingsScreen extends StatelessWidget {
                     ),
               ),
               const SizedBox(height: 8),
-              Container(
-                decoration: BoxDecoration(
-                  color: colorScheme.surfaceContainerHighest,
+              Card(
+                margin: EdgeInsets.zero,
+                color: colorScheme.surfaceContainerHighest,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
                   borderRadius: AppTheme.borderRadius,
                 ),
+                clipBehavior: Clip.antiAlias,
                 child: Column(
                   children: [
                     ListTile(
@@ -162,11 +166,14 @@ class SettingsScreen extends StatelessWidget {
                     ),
               ),
               const SizedBox(height: 8),
-              Container(
-                decoration: BoxDecoration(
-                  color: colorScheme.surfaceContainerHighest,
+              Card(
+                margin: EdgeInsets.zero,
+                color: colorScheme.surfaceContainerHighest,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
                   borderRadius: AppTheme.borderRadius,
                 ),
+                clipBehavior: Clip.antiAlias,
                 child: Column(
                   children: [
                     SwitchListTile(
@@ -177,12 +184,19 @@ class SettingsScreen extends StatelessWidget {
                       onChanged: (value) => auth.setNotificationsEnabled(value),
                     ),
                     const Divider(height: 1),
-                    SwitchListTile(
-                      secondary: const Icon(Icons.dark_mode_outlined),
-                      title: const Text('Dark Mode'),
-                      subtitle: const Text('Coming soon'),
-                      value: false,
-                      onChanged: null, // Disabled until ThemeProvider exists
+                    Consumer<ThemeProvider>(
+                      builder: (context, themeProvider, _) {
+                        return SwitchListTile(
+                          secondary: const Icon(Icons.dark_mode_outlined),
+                          title: const Text('Dark Mode'),
+                          subtitle: const Text(
+                            'Switch between light and dark theme',
+                          ),
+                          value: themeProvider.isDarkMode,
+                          onChanged: (value) =>
+                              themeProvider.toggleTheme(value),
+                        );
+                      },
                     ),
                   ],
                 ),

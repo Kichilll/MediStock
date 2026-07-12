@@ -260,16 +260,18 @@ class _CategoryChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return ChoiceChip(
       label: Text(label),
       selected: selected,
       onSelected: (_) => onTap(),
       selectedColor: AppTheme.primaryGreen,
       labelStyle: TextStyle(
-        color: selected ? Colors.white : AppTheme.black,
+        color: selected ? Colors.white : colorScheme.onSurface,
         fontWeight: FontWeight.w600,
       ),
-      backgroundColor: Colors.white,
+      backgroundColor: colorScheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
         side: BorderSide(

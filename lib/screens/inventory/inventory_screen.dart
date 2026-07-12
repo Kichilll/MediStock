@@ -52,7 +52,6 @@ class _InventoryScreenState extends State<InventoryScreen> {
     }).length;
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
       floatingActionButton: FloatingActionButton(
         onPressed: () => Navigator.pushNamed(context, AppRoutes.addMedicine),
         child: const Icon(Icons.add),
@@ -63,16 +62,19 @@ class _InventoryScreenState extends State<InventoryScreen> {
           padding: EdgeInsets.zero,
           children: [
             _GreetingHeader(onSearchTap: () => _openList(context)),
-            if (!inventory.isLoading && !context.read<AuthProvider>().hasProfile)
+            if (!inventory.isLoading &&
+                !context.read<AuthProvider>().hasProfile)
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppTheme.radius),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: AppTheme.radius),
                 child: Container(
                   margin: const EdgeInsets.only(top: 12),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: AppTheme.warning.withValues(alpha: 0.1),
                     borderRadius: AppTheme.borderRadius,
-                    border: Border.all(color: AppTheme.warning.withValues(alpha: 0.3)),
+                    border: Border.all(
+                        color: AppTheme.warning.withValues(alpha: 0.3)),
                   ),
                   child: Row(
                     children: [
@@ -81,11 +83,13 @@ class _InventoryScreenState extends State<InventoryScreen> {
                       const Expanded(
                         child: Text(
                           'Your profile is incomplete. Add your name to personalize your dashboard.',
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+                          style: TextStyle(
+                              fontSize: 12, fontWeight: FontWeight.w500),
                         ),
                       ),
                       TextButton(
-                        onPressed: () => Navigator.pushNamed(context, AppRoutes.profile),
+                        onPressed: () =>
+                            Navigator.pushNamed(context, AppRoutes.profile),
                         child: const Text('Setup'),
                       ),
                     ],
@@ -171,7 +175,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                     padding: const EdgeInsets.all(24),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                       borderRadius: AppTheme.borderRadius,
                     ),
                     child: Text(
@@ -205,10 +209,11 @@ class _GreetingHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final dateLabel = DateFormat('EEEE, MMMM d, yyyy').format(DateTime.now());
     final auth = context.watch<AuthProvider>();
-    
+
     // Get the first name only for a friendlier greeting, fallback to 'Pharmacist'
     final fullName = auth.name.trim();
-    final displayName = fullName.isNotEmpty ? fullName.split(' ')[0] : 'Pharmacist';
+    final displayName =
+        fullName.isNotEmpty ? fullName.split(' ')[0] : 'Pharmacist';
 
     return Container(
       width: double.infinity,
@@ -301,13 +306,15 @@ class _StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return InkWell(
       onTap: onTap,
       borderRadius: AppTheme.borderRadius,
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: colorScheme.surface,
           borderRadius: AppTheme.borderRadius,
         ),
         child: Column(
@@ -324,11 +331,18 @@ class _StatCard extends StatelessWidget {
             const Spacer(),
             Text(
               value,
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: colorScheme.onSurface,
+              ),
             ),
             Text(
               label,
-              style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+              style: TextStyle(
+                color: colorScheme.onSurfaceVariant,
+                fontSize: 12,
+              ),
             ),
           ],
         ),
@@ -345,10 +359,12 @@ class _PendingOrdersRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: colorScheme.surface,
         borderRadius: AppTheme.borderRadius,
       ),
       child: Row(
@@ -370,8 +386,11 @@ class _PendingOrdersRow extends StatelessWidget {
                 Text('Pending Orders',
                     style: Theme.of(context).textTheme.bodyMedium),
                 Text('$count',
-                    style: const TextStyle(
-                        fontSize: 18, fontWeight: FontWeight.bold)),
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: colorScheme.onSurface,
+                    )),
               ],
             ),
           ),

@@ -155,12 +155,13 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
   InputDecoration _pillDecoration({
     required String hint,
     required IconData icon,
+    required ColorScheme colorScheme,
   }) {
     return InputDecoration(
       hintText: hint,
-      prefixIcon: Icon(icon, size: 20, color: Colors.grey.shade500),
+      prefixIcon: Icon(icon, size: 20, color: colorScheme.onSurfaceVariant),
       filled: true,
-      fillColor: Colors.white,
+      fillColor: colorScheme.surface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(30),
@@ -181,20 +182,25 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
     );
   }
 
-  Widget _fieldLabel(String text) {
+  Widget _fieldLabel(String text, ColorScheme colorScheme) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Text(
         text,
-        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+        style: TextStyle(
+          fontWeight: FontWeight.w600,
+          fontSize: 13,
+          color: colorScheme.onSurface,
+        ),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Scaffold(
-      backgroundColor: AppTheme.background,
       appBar: AppBar(title: const Text('Add Medicine')),
       body: Form(
         key: _formKey,
@@ -211,7 +217,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                 children: [
                   CircleAvatar(
                     radius: 26,
-                    backgroundColor: Colors.white,
+                    backgroundColor: colorScheme.surface,
                     backgroundImage: _photoFile == null
                         ? null
                         : FileImage(File(_photoFile!.path)),
@@ -225,16 +231,21 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Medicine Photo',
-                          style: TextStyle(fontWeight: FontWeight.w600),
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            color: colorScheme.onSurface,
+                          ),
                         ),
                         Text(
                           _photoFile == null
                               ? 'Tap to upload image'
                               : 'Photo selected',
                           style: TextStyle(
-                              color: Colors.grey.shade600, fontSize: 12),
+                            color: colorScheme.onSurfaceVariant,
+                            fontSize: 12,
+                          ),
                         ),
                       ],
                     ),
@@ -259,23 +270,24 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
               ),
             ),
             const SizedBox(height: AppConstants.spaceLG),
-
-            _fieldLabel('Medicine Name'),
+            _fieldLabel('Medicine Name', colorScheme),
             TextFormField(
               controller: _nameController,
               decoration: _pillDecoration(
-                  hint: 'e.g. Amoxicillin 500mg',
-                  icon: Icons.medication_outlined),
+                hint: 'e.g. Amoxicillin 500mg',
+                icon: Icons.medication_outlined,
+                colorScheme: colorScheme,
+              ),
               validator: _requiredValidator,
             ),
             const SizedBox(height: AppConstants.spaceMD),
-
-            _fieldLabel('Barcode'),
+            _fieldLabel('Barcode', colorScheme),
             TextFormField(
               controller: _barcodeController,
               decoration: _pillDecoration(
                 hint: 'Scan or enter barcode',
                 icon: Icons.tag,
+                colorScheme: colorScheme,
               ).copyWith(
                 suffixIcon: IconButton(
                   icon: const Icon(Icons.qr_code_scanner_outlined),
@@ -286,71 +298,85 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
               keyboardType: TextInputType.text,
             ),
             const SizedBox(height: AppConstants.spaceMD),
-
-            _fieldLabel('Batch Number'),
+            _fieldLabel('Batch Number', colorScheme),
             TextFormField(
               controller: _batchNumberController,
               decoration: _pillDecoration(
-                  hint: 'e.g. AMX2024001', icon: Icons.description_outlined),
+                hint: 'e.g. AMX2024001',
+                icon: Icons.description_outlined,
+                colorScheme: colorScheme,
+              ),
             ),
             const SizedBox(height: AppConstants.spaceMD),
-
-            _fieldLabel('Manufacturer'),
+            _fieldLabel('Manufacturer', colorScheme),
             TextFormField(
               controller: _manufacturerController,
               decoration: _pillDecoration(
-                  hint: 'e.g. GSK Pharma', icon: Icons.apartment_outlined),
+                hint: 'e.g. GSK Pharma',
+                icon: Icons.apartment_outlined,
+                colorScheme: colorScheme,
+              ),
             ),
             const SizedBox(height: AppConstants.spaceMD),
-
-            _fieldLabel('Quantity'),
+            _fieldLabel('Quantity', colorScheme),
             TextFormField(
               controller: _quantityController,
-              decoration:
-                  _pillDecoration(hint: '0', icon: Icons.inventory_2_outlined),
+              decoration: _pillDecoration(
+                hint: '0',
+                icon: Icons.inventory_2_outlined,
+                colorScheme: colorScheme,
+              ),
               keyboardType: TextInputType.number,
               validator: _numberValidator,
             ),
             const SizedBox(height: AppConstants.spaceMD),
-
-            _fieldLabel('Minimum Stock'),
+            _fieldLabel('Minimum Stock', colorScheme),
             TextFormField(
               controller: _minimumStockController,
-              decoration:
-                  _pillDecoration(hint: '0', icon: Icons.warning_amber_rounded),
+              decoration: _pillDecoration(
+                hint: '0',
+                icon: Icons.warning_amber_rounded,
+                colorScheme: colorScheme,
+              ),
               keyboardType: TextInputType.number,
               validator: _numberValidator,
             ),
             const SizedBox(height: AppConstants.spaceMD),
-
-            _fieldLabel('Purchase Price (₵)'),
+            _fieldLabel('Purchase Price (₵)', colorScheme),
             TextFormField(
               controller: _purchasePriceController,
-              decoration:
-                  _pillDecoration(hint: '0.00', icon: Icons.attach_money),
+              decoration: _pillDecoration(
+                hint: '0.00',
+                icon: Icons.attach_money,
+                colorScheme: colorScheme,
+              ),
               keyboardType:
                   const TextInputType.numberWithOptions(decimal: true),
               validator: _numberValidator,
             ),
             const SizedBox(height: AppConstants.spaceMD),
-
-            _fieldLabel('Selling Price (₵)'),
+            _fieldLabel('Selling Price (₵)', colorScheme),
             TextFormField(
               controller: _sellingPriceController,
-              decoration:
-                  _pillDecoration(hint: '0.00', icon: Icons.attach_money),
+              decoration: _pillDecoration(
+                hint: '0.00',
+                icon: Icons.attach_money,
+                colorScheme: colorScheme,
+              ),
               keyboardType:
                   const TextInputType.numberWithOptions(decimal: true),
               validator: _numberValidator,
             ),
             const SizedBox(height: AppConstants.spaceMD),
-
-            _fieldLabel('Expiry Date'),
+            _fieldLabel('Expiry Date', colorScheme),
             InkWell(
               onTap: _pickExpiryDate,
               child: InputDecorator(
                 decoration: _pillDecoration(
-                    hint: 'YYYY-MM-DD', icon: Icons.calendar_today_outlined),
+                  hint: 'YYYY-MM-DD',
+                  icon: Icons.calendar_today_outlined,
+                  colorScheme: colorScheme,
+                ),
                 child: Text(
                   _expiryDate == null
                       ? ''
@@ -359,20 +385,24 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
               ),
             ),
             const SizedBox(height: AppConstants.spaceMD),
-
-            _fieldLabel('Storage Location'),
+            _fieldLabel('Storage Location', colorScheme),
             TextFormField(
               controller: _locationController,
               decoration: _pillDecoration(
-                  hint: 'e.g. Shelf A-1', icon: Icons.place_outlined),
+                hint: 'e.g. Shelf A-1',
+                icon: Icons.place_outlined,
+                colorScheme: colorScheme,
+              ),
             ),
             const SizedBox(height: AppConstants.spaceMD),
-
-            _fieldLabel('Category'),
+            _fieldLabel('Category', colorScheme),
             DropdownButtonFormField<String>(
               value: _category,
               decoration: _pillDecoration(
-                  hint: 'Select category', icon: Icons.layers_outlined),
+                hint: 'Select category',
+                icon: Icons.layers_outlined,
+                colorScheme: colorScheme,
+              ),
               items: InventoryService.categories
                   .map((c) => DropdownMenuItem(value: c, child: Text(c)))
                   .toList(),
@@ -381,15 +411,16 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
               },
             ),
             const SizedBox(height: AppConstants.spaceMD),
-
             TextFormField(
               controller: _descriptionController,
               decoration: _pillDecoration(
-                  hint: 'Description (optional)', icon: Icons.notes_outlined),
+                hint: 'Description (optional)',
+                icon: Icons.notes_outlined,
+                colorScheme: colorScheme,
+              ),
               maxLines: 3,
             ),
             const SizedBox(height: AppConstants.spaceLG),
-
             Row(
               children: [
                 Expanded(
@@ -397,14 +428,16 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                     onPressed: _isSaving ? null : () => Navigator.pop(context),
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      backgroundColor: Colors.grey.shade200,
+                      backgroundColor: colorScheme.surfaceContainerHighest,
                       side: BorderSide.none,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(30),
                       ),
                     ),
-                    child: const Text('Cancel',
-                        style: TextStyle(color: Colors.black87)),
+                    child: Text(
+                      'Cancel',
+                      style: TextStyle(color: colorScheme.onSurface),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),

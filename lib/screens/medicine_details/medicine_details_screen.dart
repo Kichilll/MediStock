@@ -13,6 +13,7 @@ class MedicineDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dateFormat = DateFormat('dd MMM yyyy');
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(
@@ -73,7 +74,7 @@ class MedicineDetailsScreen extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             '${medicine.category} · ${medicine.manufacturer}',
-            style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+            style: TextStyle(color: colorScheme.onSurfaceVariant, fontSize: 13),
           ),
           const SizedBox(height: 16),
 
@@ -98,7 +99,7 @@ class MedicineDetailsScreen extends StatelessWidget {
                   sublabel: medicine.expiryDate == null
                       ? 'Not recorded'
                       : dateFormat.format(medicine.expiryDate!),
-                  valueColor: AppTheme.black,
+                  valueColor: colorScheme.onSurface,
                 ),
               ),
             ],
@@ -107,7 +108,7 @@ class MedicineDetailsScreen extends StatelessWidget {
           const SizedBox(height: 20),
           Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: colorScheme.surface,
               borderRadius: AppTheme.borderRadius,
             ),
             child: Column(
@@ -185,7 +186,7 @@ class _StockStatusChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.85),
+        color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.85),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
@@ -228,7 +229,10 @@ class _StatColumn extends StatelessWidget {
         Text(label, style: Theme.of(context).textTheme.bodyMedium),
         Text(
           sublabel,
-          style: TextStyle(color: Colors.grey.shade500, fontSize: 12),
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+            fontSize: 12,
+          ),
         ),
       ],
     );
@@ -252,19 +256,21 @@ class _IconInfoRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
         border: isLast
             ? null
-            : Border(bottom: BorderSide(color: Colors.grey.shade200)),
+            : Border(bottom: BorderSide(color: colorScheme.outlineVariant)),
       ),
       child: Row(
         children: [
           CircleAvatar(
             radius: 18,
-            backgroundColor: Colors.grey.shade100,
-            child: Icon(icon, size: 18, color: Colors.grey.shade600),
+            backgroundColor: colorScheme.surfaceContainerHighest,
+            child: Icon(icon, size: 18, color: colorScheme.onSurfaceVariant),
           ),
           const SizedBox(width: 12),
           Column(
@@ -272,13 +278,17 @@ class _IconInfoRow extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: TextStyle(color: Colors.grey.shade500, fontSize: 12),
+                style: TextStyle(
+                    color: colorScheme.onSurfaceVariant, fontSize: 12),
               ),
               const SizedBox(height: 2),
               Text(
                 value,
-                style:
-                    const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 15,
+                  color: colorScheme.onSurface,
+                ),
               ),
             ],
           ),
